@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0e10" />
+  <title>New Olympic Gym · Recorrer la demo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="New Olympic Gym · Recorrer la demo" />
+  <meta property="og:description" content="La web, la app del socio, la de los profes y el panel de recepción." />
+  <meta property="og:image" content="https://lucianoduca.github.io/new-olympic-gym-demo/og.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!--
+    Página de accesos de la demo (no es parte de la app de Lorenzo: se publica junto a ella).
+    Cada botón deja abierta la sesión de la cuenta de ejemplo que corresponde (la misma clave que usa la
+    app, nog-session, en este mismo sitio) y entra directo a su pantalla de inicio.
+  -->
+  <style>
+    :root { --negro: #0e0e10; --carbon: #18181b; --borde: #2e2e33; --borde-2: #3a3a40; --hueso: #f6f5f2; --texto-2: #c9c9ce; --mudo: #8d8d94; --naranja: #f5a31a; --e-out: cubic-bezier(.16, 1, .3, 1); }
+    * { box-sizing: border-box; }
+    html { background: #0a0a0c; }
+    body { margin: 0; min-height: 100dvh; font-family: Barlow, system-ui, sans-serif; font-weight: 500; color: var(--hueso); -webkit-font-smoothing: antialiased; position: relative; isolation: isolate; }
+    body::before { content: ''; position: fixed; inset: -12px; z-index: -1; background: linear-gradient(180deg, rgba(10,10,12,.6), rgba(10,10,12,.86) 55%, #0a0a0c 95%), url('./fotos/musculacion-640.webp') center / cover; filter: saturate(.45) blur(3px); }
+    a { color: inherit; text-decoration: none; }
+    .in { width: min(1100px, 100%); margin: 0 auto; padding: 36px 20px 48px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    header img { height: 40px; }
+    .chip { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mudo); border: 1px solid var(--borde-2); border-radius: 999px; padding: 6px 12px; }
+    .sup { margin-top: 54px; display: flex; align-items: center; gap: 12px; font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--naranja); }
+    .sup::before { content: ''; width: 30px; height: 3px; background: var(--naranja); }
+    h1 { margin: 12px 0 0; font: 400 clamp(2.6rem, 9vw, 5.6rem)/.92 Anton, sans-serif; text-transform: uppercase; }
+    h1 b { font-weight: 400; color: var(--naranja); }
+    .bajada { margin: 16px 0 0; max-width: 560px; color: var(--texto-2); font-size: 1.06rem; line-height: 1.45; }
+    .grilla { margin-top: 36px; display: grid; gap: 14px; }
+    @media (min-width: 760px) { .grilla { grid-template-columns: 1fr 1fr; } }
+    .acceso { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 18px; min-height: 210px; padding: 56px 22px 22px; border-radius: 20px; border: 1px solid var(--borde); background: rgba(24, 24, 27, .82); backdrop-filter: blur(8px); overflow: hidden; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%;
+      opacity: 0; transform: translateY(18px); animation: entra .7s var(--e-out) forwards; transition: border-color .3s, transform .5s var(--e-out), background-color .3s; }
+    .acceso:nth-child(2) { animation-delay: .08s; } .acceso:nth-child(3) { animation-delay: .16s; } .acceso:nth-child(4) { animation-delay: .24s; }
+    @keyframes entra { to { opacity: 1; transform: none; } }
+    .acceso:hover, .acceso:focus-visible { border-color: var(--naranja); background: rgba(30, 30, 34, .9); outline: none; }
+    .acceso:hover .flecha, .acceso:focus-visible .flecha { background: var(--naranja); color: var(--negro); border-color: var(--naranja); }
+    .num { position: absolute; top: 18px; left: 22px; font: 400 .95rem Anton, sans-serif; color: var(--mudo); }
+    .donde { position: absolute; top: 16px; right: 18px; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); background: rgba(10,10,12,.6); border: 1px solid var(--borde-2); border-radius: 8px; padding: 4px 9px; }
+    .nombre { display: block; font: 400 clamp(2rem, 5vw, 2.8rem)/.95 Anton, sans-serif; text-transform: uppercase; }
+    .nombre b { font-weight: 400; color: var(--naranja); }
+    .que { display: block; margin-top: 8px; color: var(--texto-2); font-size: .95rem; line-height: 1.4; }
+    .cuenta { display: inline-flex; margin-top: 12px; font-size: .78rem; font-weight: 700; color: var(--mudo); }
+    .flecha { width: 52px; height: 52px; border-radius: 15px; border: 1px solid var(--borde-2); display: grid; place-items: center; transform: skewX(-6deg); transition: background-color .3s, color .3s, border-color .3s; }
+    .flecha svg { width: 22px; height: 22px; transform: skewX(6deg); }
+    .pie { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; color: var(--mudo); font-size: .84rem; line-height: 1.45; }
+    .pie p { margin: 0; max-width: 620px; }
+    .reiniciar { background: none; border: 1px solid var(--borde-2); color: var(--texto-2); border-radius: 12px; padding: 10px 14px; font: 700 .84rem Barlow, sans-serif; cursor: pointer; }
+    .reiniciar:hover { border-color: var(--naranja); color: var(--hueso); }
+    .firma { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--borde); font-size: .78rem; color: var(--mudo); }
+    .aviso { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--hueso); color: var(--negro); font-weight: 700; padding: 12px 18px; border-radius: 12px; transition: .35s var(--e-out); pointer-events: none; }
+    .aviso.ve { opacity: 1; transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) { .acceso { animation: none; opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="in">
+    <header>
+      <img src="./brand/logo/horizontal-color.svg" alt="New Olympic Gym" />
+      <span class="chip">Demo</span>
+    </header>
+
+    <div class="sup">Recorré la propuesta</div>
+    <h1>Elegí qué <b>querés ver</b></h1>
+    <p class="bajada">La web que ve cualquier vecino y las tres partes de la app: la del socio, la de los profes y el panel de recepción. Cada botón entra directo, sin contraseña.</p>
+
+    <div class="grilla">
+      <button class="acceso" data-cuenta="" data-ruta="#/">
+        <span class="num">01</span><span class="donde">Compu o celular</span>
+        <span>
+          <span class="nombre">La <b>web</b></span>
+          <span class="que">Actividades, el pase, planes y precios, turnos de Pilates, profes, contacto y preguntas frecuentes.</span>
+          <span class="cuenta">Como la ve cualquiera, sin cuenta</span>
+        </span>
+        <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <button class="acceso" data-cuenta="c_sofia" data-ruta="#/app">
+        <span class="num">02</span><span class="donde">Mejor en el celular</span>
+        <span>
+          <span class="nombre">App del <b>socio</b></span>
+          <span class="que">El pase con el código de ingreso, las reservas con lista de espera, la rutina serie por serie y la racha.</span>
+          <span class="cuenta">Entra como Sofía Méndez, socia de ejemplo</span>
+        </span>
+        <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <button class="acceso" data-cuenta="p_nico" data-ruta="#/profe">
+        <span class="num">03</span><span class="donde">Mejor en el celular</span>
+        <span>
+          <span class="nombre">App de los <b>profes</b></span>
+          <span class="que">Las clases del día, los alumnos que necesitan atención, el armado de rutinas y el perfil público con video.</span>
+          <span class="cuenta">Entra con un profe de ejemplo</span>
+        </span>
+        <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+
+      <button class="acceso" data-cuenta="u_admin" data-ruta="#/admin">
+        <span class="num">04</span><span class="donde">Mejor en la compu</span>
+        <span>
+          <span class="nombre">Panel de <b>recepción</b></span>
+          <span class="que">Lo que hay que resolver hoy: cuentas por aprobar, pagos informados, vencimientos, clases, planes y avisos.</span>
+          <span class="cuenta">Entra como recepción, con acceso a todo</span>
+        </span>
+        <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </div>
+
+    <div class="pie">
+      <p>Es una demostración: los socios, los profes y los números son de ejemplo, y lo que cambies queda guardado solo en este navegador. Desde cualquier pantalla podés volver acá con el botón "atrás".</p>
+      <button class="reiniciar" id="reiniciar">Volver a los datos de ejemplo</button>
+    </div>
+
+    <div class="firma">Propuesta de Vectyo · vectyo.com</div>
+  </div>
+  <div class="aviso" id="aviso" role="status"></div>
+
+  <script>
+    // Misma clave que usa la app para la sesión (data/store.ts). Vacía = visitante sin cuenta.
+    const SESION = 'nog-session'
+    document.querySelectorAll('.acceso').forEach((b) => {
+      b.addEventListener('click', () => {
+        try {
+          if (b.dataset.cuenta) localStorage.setItem(SESION, b.dataset.cuenta)
+          else localStorage.removeItem(SESION)
+        } catch (e) { /* sin almacenamiento: la app pide elegir la cuenta en Ingresar */ }
+        location.href = './' + b.dataset.ruta
+      })
+    })
+    document.getElementById('reiniciar').addEventListener('click', () => {
+      try { localStorage.removeItem('nog-db'); localStorage.removeItem(SESION) } catch (e) {}
+      const a = document.getElementById('aviso')
+      a.textContent = 'Listo: la demo vuelve a empezar con los datos de ejemplo.'
+      a.classList.add('ve'); setTimeout(() => a.classList.remove('ve'), 2600)
+    })
+  </script>
+</body>
+</html>
